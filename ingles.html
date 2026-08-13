@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta property="og:title" content="Jonás and Tino - Our Wedding" />
+    <meta property="og:description"
+        content="The countdown has begun! Discover the details and confirm your attendance." />
+
+    <meta property="og:image" content="https://lunofest.github.io/BodaJyT291126/assets/imagenes/miniatura.png" />
+    <meta property="og:url" content="https://lunofest.github.io/BodaJyT291126/" />
+    <meta property="og:type" content="website" />
+
+    <meta property="og:image:type" content="image/png" />
+
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Cache-Control" content="s-maxage=3600">
+    <meta http-equiv="Cache-Control" content="max-age=3600">
+    <title>Our Wedding - Jonás & Tino</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Fancybox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+    <link rel="stylesheet" href="css/styles.css?v26">
+</head>
+
+<body>
+
+    <!-- Intro / Splash Screen (HIDDEN FOR DEVELOPMENT) -->
+    <div id="intro" class="intro">
+        <div class="intro__content">
+            <div class="intro__heart-wrap">
+                <div class="intro__dots"></div>
+                <i class="fa-solid fa-heart intro__heart"></i>
+            </div>
+            <button id="btn-ingresar" class="intro__btn">ENTER</button>
+        </div>
+        <!-- Video that will play on interaction -->
+        <video id="intro-video" class="intro__video" src="assets/video.mp4" playsinline muted></video>
+
+        <!-- Video Overlays -->
+        <div class="intro__video-text">
+            <p class="video-text__names">Jonás & Tino</p>
+            <div class="video-text__date">
+                <span class="date__num">29</span>
+                <span class="date__month">November</span>
+                <span class="date__num" style="font-size: clamp(2rem, 8vw, 4rem); margin-top: 10px;">2026</span>
+            </div>
+            <!-- <p class="video-text__save" style="text-align: center; line-height: 1.5;">Espacio Tafi Eventos 1<br>22:00 Hs
+            </p> -->
+        </div>
+
+        <audio id="intro-audio" src="assets/musica.mp3"></audio>
+    </div>
+
+    <!-- Main Content (Hero) -->
+    <header class="hero">
+        <div class="hero__overlay"></div>
+
+        <nav class="hero__top-bar">
+            <div class="top-bar__item top-bar__item--left">
+                <div class="top-bar__names-box">
+                    <span>Jonás &</span>
+                    <span>Tino</span>
+                </div>
+            </div>
+            <div class="top-bar__item top-bar__item--center">
+                <span>Latest news</span>
+            </div>
+            <div class="top-bar__item top-bar__item--right">
+                <div class="top-bar__date-box">
+                    <span>November 2026</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero__content">
+            <div class="hero__names-wrap">
+                <div class="hero__line"></div>
+                <h1 class="hero__name">Jonás</h1>
+                <div class="hero__ampersand">
+                    <span>&</span>
+                </div>
+                <h1 class="hero__name">Tino</h1>
+                <div class="hero__line"></div>
+            </div>
+
+            <div class="hero__separator"></div>
+
+            <h2 class="hero__title">Our Wedding!</h2>
+            <p class="hero__quote">There are moments that stay forever in the heart; this will be one of them.</p>
+        </div>
+
+        <div class="hero__footer">
+            <div class="hero__arrow">
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <button id="music-btn" class="music-control hidden">
+        <i class="fa-solid fa-pause"></i>
+    </button>
+
+
+    <main>
+
+        <section class="temporizador">
+            <img src="assets/imagenes/puntilla.webp" class="puntilla puntilla--top" alt="">
+
+            <div class="temporizador__content">
+                <h3 class="temporizador__title">Countdown</h3>
+
+                <div class="contador">
+                    <div class="contador__item">
+                        <span class="contador__num" id="dias">24</span>
+                        <span class="contador__label">Days</span>
+                    </div>
+                    <div class="contador__divider"></div>
+                    <div class="contador__item">
+                        <span class="contador__num" id="horas">3</span>
+                        <span class="contador__label">hr</span>
+                    </div>
+                    <div class="contador__divider"></div>
+                    <div class="contador__item">
+                        <span class="contador__num" id="minutos">30</span>
+                        <span class="contador__label">min</span>
+                    </div>
+                    <div class="contador__divider"></div>
+                    <div class="contador__item">
+                        <span class="contador__num" id="segundos">3</span>
+                        <span class="contador__label">sec</span>
+                    </div>
+                </div>
+
+                <div class="temporizador__heart">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </div>
+
+            <img src="assets/imagenes/puntilla.webp" class="puntilla puntilla--bottom" alt="">
+        </section>
+
+        <section class="fiesta">
+            <!-- Ceremonia Card -->
+            <!-- <article class="fiesta__card">
+                <div class="fiesta__icon fiesta__icon--rings">
+                    <img src="assets/imagenes/ceremonia.webp" alt="Icono Ceremonia">
+                </div>
+                <h3 class="fiesta__title">CEREMONIA RELIGIOSA</h3>
+                <div class="fiesta__info">
+                    <p class="fiesta__month">OCTUBRE</p>
+                    <div class="fiesta__date-row">
+                        <span class="date-row__day">VIERNES</span>
+                        <span class="date-row__num">9</span>
+                        <span class="date-row__time">21:00 Hs</span>
+                    </div>
+                    <p class="fiesta__year">2026</p>
+                </div>
+                <p class="fiesta__place">Parroquia San Juan Bosco</p>
+                <a href="https://maps.app.goo.gl/7rHBEcjv8r2nn1uz6" class="fiesta__btn">¿Cómo llegar?</a>
+            </article> -->
+
+            <!-- Celebración Card -->
+            <article class="fiesta__card">
+                <div class="fiesta__icon">
+                    <img src="assets/imagenes/celebracion.webp" alt="Celebration Icon">
+                </div>
+                <h3 class="fiesta__title">Civil Ceremony & Celebration</h3>
+                <div class="fiesta__info">
+                    <p class="fiesta__month">NOVEMBER</p>
+                    <div class="fiesta__date-row">
+                        <span class="date-row__day">SUNDAY</span>
+                        <span class="date-row__num">29</span>
+                        <span class="date-row__time">12:30 PM</span>
+                    </div>
+                    <p class="fiesta__year">2026</p>
+                </div>
+                <p class="fiesta__place">Vivanco - Tigre <br>Gral. Bartolomé Mitre 74, Tigre, Buenos Aires Province
+                </p>
+                <a href="https://maps.app.goo.gl/Leg2RHdhno4vTFdo9" class="fiesta__btn">How to get there?</a>
+            </article>
+        </section>
+
+        <section class="itinerarios">
+            <h3 class="itinerario__aviso">Sunday, November 29, 2026</h3>
+            <div class="itinerario">
+
+
+                <div class="linea">
+                    <div class="progress-container">
+                        <div class="progress"></div>
+                    </div>
+
+
+
+
+                    <article class="itinerario__item item1">
+                        <img class="itinerario__icon icon1" src="assets/imagenes/iconos/iconoINVITADOS.webp" alt="">
+                        <div class="text left">
+                            <h6 class="itinerario__name">Guests Arrival</h6>
+                            <h6 class="itinerario__name itinerario__name2">12:30 PM</h6>
+                        </div>
+                    </article>
+
+                    <article class="itinerario__item item2">
+                        <img class="itinerario__icon icon2" src="assets/imagenes/iconos/iconoCIVIL.webp" alt="">
+                        <div class="text right">
+                            <h6 class="itinerario__name">Ceremony</h6>
+                            <h6 class="itinerario__name itinerario__name2">1:00 PM</h6>
+                        </div>
+                    </article>
+
+                    <article class="itinerario__item item3">
+                        <img class="itinerario__icon icon3" src="assets/imagenes/iconos/iconoAPERITIVO.webp" alt="">
+                        <div class="text left">
+                            <h6 class="itinerario__name">Reception</h6>
+                            <h6 class="itinerario__name itinerario__name2">1:30 PM</h6>
+                        </div>
+                    </article>
+
+                    <article class="itinerario__item item4">
+                        <img class="itinerario__icon icon4" src="assets/imagenes/iconos/iconoNOVIOS.webp" alt="">
+                        <div class="text right">
+                            <h6 class="itinerario__name">Grooms' entrance to the hall</h6>
+                            <h6 class="itinerario__name itinerario__name2">3:00 PM</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item5">
+                        <img class="itinerario__icon icon5" src="assets/imagenes/iconos/iconoCENA.webp" alt="">
+                        <div class="text left">
+                            <h6 class="itinerario__name">Main course</h6>
+                            <h6 class="itinerario__name itinerario__name2">3:30 PM</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item6">
+                        <img class="itinerario__icon icon6" src="assets/imagenes/iconos/postre.webp" alt="">
+                        <div class="text right">
+                            <h6 class="itinerario__name">Dessert</h6>
+                            <h6 class="itinerario__name itinerario__name2">5:00 PM</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item7">
+                        <img class="itinerario__icon icon7" src="assets/imagenes/iconos/iconTORTA.webp" alt="">
+                        <div class="text left">
+                            <h6 class="itinerario__name">Toast - Cake - Surprise</h6>
+                            <h6 class="itinerario__name itinerario__name2">6:00 PM</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item8">
+                        <img class="itinerario__icon icon8" src="assets/imagenes/iconos/iconoINICIOfiesta.webp" alt="">
+                        <div class="text right">
+                            <h6 class="itinerario__name">Crazy Hour</h6>
+                            <h6 class="itinerario__name itinerario__name2">7:00 PM</h6>
+                        </div>
+                    </article>
+                    <article class="itinerario__item item9">
+                        <img class="itinerario__icon icon9" src="assets/imagenes/iconos/camara.webp" alt="">
+                        <div class="text left">
+                            <h6 class="itinerario__name">Group photo - End of party</h6>
+                            <h6 class="itinerario__name itinerario__name2">8:30 PM</h6>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section style="display: none;" class="fotos">
+            <img src="assets/imagenes/puntilla.webp" class="puntilla puntilla--top" alt="">
+
+            <div class="fotos__header">
+                <h2 class="fotos__title">Portraits of our love</h2>
+                <p class="fotos__subtitle">The key is to enjoy every moment</p>
+                <div class="fotos__camera-icon">
+                    <img src="assets/imagenes/camara.webp" alt="Camera">
+                </div>
+            </div>
+
+            <div class="fotos__carousel">
+                <div class="carousel__track">
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/uno.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/uno.webp" alt="Photo 1">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/dos.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/dos.webp" alt="Photo 2">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/tres.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/tres.webp" alt="Photo 3">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/cuatro.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/cuatro.webp" alt="Photo 4">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/cinco.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/cinco.webp" alt="Photo 5">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/seis.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/seis.webp" alt="Photo 6">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/siete.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/siete.webp" alt="Photo 7">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/ocho.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/ocho.webp" alt="Photo 8">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/nueve.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/nueve.webp" alt="Photo 9">
+                        </a>
+                    </div>
+                    <div class="carousel__slide">
+                        <a href="assets/imagenes/fotos/diez.webp" data-fancybox="gallery">
+                            <img src="assets/imagenes/fotos/diez.webp" alt="Photo 10">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <img src="assets/imagenes/puntilla.webp" class="puntilla puntilla--bottom" alt="">
+        </section>
+
+        <section class="musica-section">
+            <div class="musica__card">
+                <h3 class="musica__title">Music</h3>
+                <div class="musica__icon">
+                    <img src="assets/imagenes/musica.webp" alt="Music Icon">
+                </div>
+                <p class="musica__text">Which song can't be missing from the party
+                    playlist?</p>
+                <button class="musica__btn" id="btn-sugerir-cancion">Suggest a song</button>
+            </div>
+        </section>
+
+        <section class="dresscode">
+            <div class="dresscode__card">
+                <h3 class="dresscode__title">Dress Code</h3>
+                <div class="dresscode__icon">
+                    <img src="assets/imagenes/dresscode.webp" alt="Dress Code Icon">
+                </div>
+                <p class="dresscode__text">Smart Casual</p>
+                <button class="dresscode__btn" id="btn-ver-dresscode">See more</button>
+            </div>
+        </section>
+
+        <section class="tipsynotas">
+            <div class="tipsynotas__card">
+                <h3 class="tipsynotas__title">Tips & Notes</h3>
+                <div class="tipsynotas__icon">
+                    <img src="assets/imagenes/nota.webp" alt="Tips & Notes Icon">
+                </div>
+                <p class="tipsynotas__text">Additional information to consider</p>
+                <button class="tipsynotas__btn" id="btn-ver-tips">See more</button>
+            </div>
+        </section>
+
+        <section class="regalos">
+            <div class="regalos__card">
+                <h3 class="regalos__title">Gifts</h3>
+                <p class="regalos__text">If you'd like to give us something more than your beautiful presence...</p>
+                <div class="regalos__icon">
+                    <img src="assets/imagenes/regalos.webp" alt="Gifts Icon">
+                </div>
+                <button class="regalos__btn" id="btn-ver-regalos">See more</button>
+            </div>
+        </section>
+
+        <section class="album contenedor block glow" id="albumDigital" data-aos="flip-left">
+
+            <div class="album__container">
+                <h3 class="title title--album">Our Shared Album</h3>
+                <img class="album__img" src="assets/imagenes/camara.webp" alt="">
+                <h3 class="parrafo parrafo--album" id="album">
+                    We want to immortalize this wonderful moment by saving photos, and for that we have our
+                    shared
+                    album, help us by uploading your best shots! <br> <br>
+                    <a class="boton__cta" href="https://photos.app.goo.gl/kVuiFeivdexu7ah18">Share photos</a>
+                    <!-- Ó podés compartir tus fotos y videos de la fiesta en instagram y etiquetarnos -->
+                </h3>
+
+                <!-- <a class=" boton__cta album__insta" href="#albumDigital">
+                    <img class="album__icon" src="assets/vectores/insta.svg" alt="">@Instagram</a> -->
+
+                <!-- ----- hastag ------- -->
+
+                <!-- <h4 class="parrafo parrafo__hashtag">#AquiHashtag</h4>  -->
+
+            </div>
+            </div>
+
+        </section>
+
+        <section style="display: none;" class="musica-section">
+            <div class="musica__card">
+                <h3 class="musica__title">Adults Only</h3>
+                <div class="musica__icon">
+                    <img src="assets/imagenes/niños.webp" alt="Music Icon">
+                </div>
+                <p class="musica__text">So that you can relax and fully enjoy this long-awaited night,
+                    we have organized an adults-only celebration. Thank you for understanding!</p>
+
+            </div>
+        </section>
+
+        <section style="display: none;" class="precio contenedor">
+            <div class="precio__card">
+                <h5 class="title precio__title">Card prices</h5>
+                <p class="parrafo precio__paragraph">We are preparing a magical night to celebrate our wedding, and
+                    your presence will be the most important gift. <br>
+
+                    Thank you for being part of this very special event!</p> <br>
+                <h5 class="precio__monto"><span class="precio__span">Adult Price:</span> $50.000 </h5>
+                <!-- <h5 class="precio__monto"><span class="precio__span">Precio Adolescente:</span> $50.000 </h5>
+                <h5 class="precio__monto"><span class="precio__span">Precio Menores (4 a 10 años):</span> $30.000
+                </h5>
+                <h5 class="precio__monto"><span class="precio__span">Precio Trasnoche:</span> $50.000
+                </h5> -->
+
+            </div>
+            <button class="boton__cta boton__cta_bancarios" id="precio__toggle-btn">View bank details for
+                payments</button>
+            <div class="precio__mostrar" id="precio__mostrar">
+                <h6 class="precio__name">Account holder: Augusto Santiago Canelo</h6>
+                <!-- <h6 class="precio__cuil">Cuil: 27304654967</h6> -->
+                <h6 class="precio__cuenta">Personal Pay</h6>
+                <div class="lines"></div>
+                <div class="datos">
+                    <h6 class="precio__CBU cbu__styles">0000013000032294045630</h6>
+                    <button id="precio__copy-cbu">Copy CBU</button>
+                    <h6 class="precio__alias alias__styles">casamiento.JT2026</h6>
+                    <button id="precio__copy-alias">Copy Alias</button>
+                </div>
+            </div>
+
+            <button style="display: none;" class="boton__cta foto__menu">View food menu</button>
+
+            <!-- Contenedor Lightbox -->
+            <div class="menuFoto-lightbox" id="menuFotoLightbox">
+                <div class="menuFoto-overlay"></div>
+                <div class="menuFoto-contenedor">
+                    <img class="menu__imagen menuFoto-imagen" src="assets/vectores/MENU.svg" alt="">
+                    <button class="menuFoto-cerrar" id="menuFotoCerrar">CLOSE</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="confirmacion contenedor block glow" data-aos="fade-up">
+            <div class="confirmacion__card">
+                <h4 class="parrafo parrafo--confirmacion" data-aos="fade-right">
+                    Remember you have until October 4, 2026 to confirm your attendance <br>
+                </h4>
+                <a href="https://forms.gle/8a8kxhyYvfdpDLNo7" class="boton__cta boton__cta3">Confirm Attendance</a>
+            </div>
+        </section>
+
+        <section class="footer">
+
+            <h3 class="footer__frase">"Every hug, every smile, and every shared moment will make this day a memory
+                forever. <br> Thank you for being with us."</h3>
+        </section>
+
+    </main>
+
+    <footer class="footer__final1">
+        <div class="footer__inner1">
+            <div class="footer__brand1">
+                <p class="footer__text1">
+                    Page created by <strong>Luno Digitales</strong>
+                    for the Wedding of <strong>Jonás and Tino
+                    </strong>.<br>
+                    All rights reserved. <br>Visit us at:
+                </p>
+
+            </div>
+
+
+            <a class="footer__site1" href="https://www.luno.net.ar" target="_blank" rel="noopener">www.luno.net.ar</a>
+            <div class="footer__social3">
+                <p class="footer__follow1">Follow us on social media</p>
+                <a class="icon-link1"
+                    href="https://www.instagram.com/lunodigitales?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                    aria-label="Instagram of Luno Digitales">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"
+                            fill="none" />
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        <circle cx="18.2" cy="5.8" r="0.7" fill="currentColor" />
+                    </svg>
+                </a>
+                <a class="icon-link1" href="https://www.facebook.com/profile.php?id=61581720891655" target="_blank"
+                    rel="noopener" aria-label="Facebook of Luno Digitales">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <style>
+        /* ///////////////// footer /////////////////////// */
+
+
+        .footer__final1 {
+            background: linear-gradient(180deg, #c4a484 0%, #c4a484 100%);
+            color: #ffffff;
+            padding: 1.5em 0;
+
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            font-size: 14px;
+            width: clamp(100px, 100%, 1800px);
+            text-align: center;
+            margin: 0 auto 0;
+        }
+
+        .footer__inner1 {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+            text-align: center;
+            padding: 0 1em;
+        }
+
+        .footer__text1 {
+            margin: 0;
+            line-height: 1.4;
+            text-shadow: 0 0 5px #0000, 0 0 5px #0000, 0 0 5px #0000;
+        }
+
+        .footer__text1 strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .footer__site1 {
+            display: inline-block;
+            margin-top: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .footer__site1:hover {
+            text-decoration: underline;
+        }
+
+        .footer__social3 {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .footer__follow1 {
+            margin: 0;
+            font-size: 14px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .footer__final1 .icon-link1 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .footer__final1 .icon-link1 svg {
+            width: 28px !important;
+            height: 28px !important;
+            display: block;
+            margin: 0;
+        }
+
+        .footer__final1 .icon-link1:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+
+
+
+    <div id="lightbox-musica" class="lightbox hidden">
+        <div class="lightbox__content">
+            <img src="assets/imagenes/puntilla.webp" class="puntilla puntilla--lightbox" alt="">
+            <button class="lightbox__close" id="btn-close-lightbox">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="lightbox__icon">
+                <img src="assets/imagenes/musica.webp" alt="Music Icon">
+            </div>
+            <div class="lightbox__body">
+                <h3 class="lightbox__title">Suggest a Song</h3>
+                <form id="form-musica" class="lightbox__form">
+                    <input type="text" id="nombre-invitado" placeholder="Enter your full name" required>
+                    <input type="text" id="nombre-cancion" placeholder="Song name and artist" required>
+                    <input type="text" id="link-youtube" placeholder="YouTube link (optional)">
+                    <button type="submit" class="lightbox__submit">Suggest Song</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="lightbox-dresscode" class="lightbox hidden">
+        <div class="lightbox__content lightbox__content--dresscode">
+            <img src="assets/imagenes/puntilla.webp" class="puntilla puntilla--lightbox" alt="">
+            <button class="lightbox__close" id="btn-close-dresscode">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="lightbox__icon">
+                <img src="assets/imagenes/dresscode.webp" alt="Dress Code Icon">
+            </div>
+            <div class="lightbox__body">
+                <h3 class="lightbox__title">Dress Code</h3>
+                <!-- <p class="dresscode-lightbox__subtitle">Vestimenta Elegante</p> -->
+                <img src="assets/imagenes/drescode_ingles.webp" alt="Dress Code Ideas" class="dresscode-lightbox__img">
+            </div>
+        </div>
+    </div>
+
+    <div id="lightbox-tips" class="lightbox hidden">
+        <div class="lightbox__content lightbox__content--tips">
+            <img src="assets/imagenes/puntilla.webp" class="puntilla puntilla--lightbox" alt="">
+            <button class="lightbox__close" id="btn-close-tips">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="lightbox__icon">
+                <img src="assets/imagenes/nota.webp" alt="Tips & Notes Icon">
+            </div>
+            <div class="lightbox__body">
+                <h3 class="lightbox__title">Tips & Notes</h3>
+
+                <p class="tips-lightbox__message">Be punctual <br>
+                    Please confirm before 10-04-2026 <br>
+                    Forget everything and enjoy.</p>
+
+                <!-- <p class="tips-lightbox__text">Cronograma:</p> -->
+                <!-- <ul class="tips-lightbox__list">
+                    <li><span>21:00</span> Ceremonia Religiosa</li>
+                    <li><span>22:00</span> Ingreso de invitados</li>
+                    <li><span>22:30</span> Ingreso de los novios <br> y Ceremonia Civil</li>
+
+                    <li><span>23:00</span> Cena</li>
+                    <li><span>00:00</span> Inicio del Baile</li>
+                    <li><span>06:00</span> Fin de la fiesta</li>
+                </ul> -->
+            </div>
+        </div>
+    </div>
+
+    <div id="lightbox-regalos" class="lightbox hidden">
+        <div class="lightbox__content lightbox__content--regalos">
+            <img src="assets/imagenes/puntilla.webp" class="puntilla puntilla--lightbox" alt="">
+            <button class="lightbox__close" id="btn-close-regalos">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="lightbox__icon">
+                <img src="assets/imagenes/regalos.webp" alt="Gifts Icon">
+            </div>
+            <div class="lightbox__body">
+                <h3 class="lightbox__title">Gifts</h3>
+
+                <p class="regalos-lightbox__name">Envelope shower or Transfers</p>
+
+                <div class="regalos-lightbox__data">
+                    <span class="regalos-lightbox__label">Alias:</span>
+                    <span class="regalos-lightbox__value" id="alias-value">casamiento.JT2026</span>
+                    <button class="regalos-lightbox__btn" onclick="copiarTexto('alias-value', this)">Copy</button>
+                </div>
+
+                <div class="regalos-lightbox__data">
+                    <span class="regalos-lightbox__label">CBU:</span>
+                    <span class="regalos-lightbox__value" id="cbu-value">0000013000032294045630</span>
+                    <button class="regalos-lightbox__btn" onclick="copiarTexto('cbu-value', this)">Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="js/script.js?v26"></script>
+
+</body>
+
+</html>

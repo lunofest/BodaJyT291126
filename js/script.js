@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ------------------- Temporizador ---------------- */
-    const targetDate = new Date("october 9, 2026 21:00:00").getTime();
+    const targetDate = new Date("november 29, 2026 12:30:00").getTime();
 
     const diasEl = document.getElementById('dias');
     const horasEl = document.getElementById('horas');
